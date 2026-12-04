@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Panel visual de CRS Door & Hardware" />
+    <title>CRS Door & Hardware | Operaciones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <img class="brand-logo" src="assets/logo-crs.jpg" alt="CRS Door &amp; Hardware" />
+        </div>
+
+        <nav class="side-nav" aria-label="Navegación principal">
+          <p class="nav-title">OPERACIONES</p>
+          <button class="nav-item active" data-view="dashboard" data-roles="admin,inventory,seller,purchasing"><i data-icon="grid"></i>Vista general</button>
+          <button class="nav-item" data-view="inventory" data-roles="admin,inventory,seller,purchasing"><i data-icon="box"></i>Inventario <em>12</em></button>
+          <button class="nav-item" data-view="products" data-roles="admin,inventory,seller"><i data-icon="layers"></i>Productos</button>
+          <button class="nav-item" data-view="orders" data-roles="admin,seller"><i data-icon="file"></i>Pedidos <em>4</em></button>
+          <button class="nav-item" data-view="quotes" data-roles="admin,seller"><i data-icon="quote"></i>Cotizaciones</button>
+          <button class="nav-title nav-title-button" data-view="management">GESTIÓN <i data-icon="arrow"></i></button>
+          <button class="nav-item" data-management-module="suppliers" data-roles="admin,purchasing"><i data-icon="truck"></i>Proveedores</button>
+          <button class="nav-item" data-management-module="clients" data-roles="admin,seller"><i data-icon="users"></i>Clientes</button>
+          <button class="nav-item" data-view="roles" data-roles="admin"><i data-icon="shield-check"></i>Usuarios y roles</button>
+          <button class="nav-item" data-view="reports" data-roles="admin"><i data-icon="chart"></i>Reportes</button>
+          <p class="nav-title">HERRAMIENTAS</p>
+          <button class="nav-item" data-view="designer" data-roles="admin,seller"><i data-icon="cube"></i>Cotizador visual <span class="new-pill">NUEVO</span></button>
+          <button class="nav-item" data-view="qr" data-roles="admin,inventory,seller"><i data-icon="scan"></i>Escanear QR</button>
+          <footer class="nav-footer"><small>&copy; CRS Door &amp; Hardware &middot; 2026</small></footer>
+        </nav>
+
+        <div class="workspace-card">
+          <div class="workspace-icon"><i data-icon="check"></i></div>
+          <p>¡Todo en orden!</p>
+          <span>El inventario está sincronizado.</span>
+        </div>
+        <div class="account-area">
+          <button class="account" id="account-trigger" aria-expanded="false" aria-controls="account-menu"><span class="avatar" id="account-avatar">DA</span><span><strong id="account-name">Donovan Aguilar Cárdenas</strong><small id="account-role">Administrador</small></span><i data-icon="chevrondown"></i></button>
+          <div class="account-menu" id="account-menu" aria-hidden="true"><div class="account-menu-head"><span class="avatar" id="account-menu-avatar">DA</span><span><strong id="account-menu-name">Donovan Aguilar Cárdenas</strong><small id="account-menu-role">Administrador</small></span></div><button id="switch-user"><i data-icon="users-round"></i>Cambiar usuario</button><button class="sign-out" id="sign-out"><i data-icon="log-out"></i>Cerrar sesión</button></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" aria-label="Abrir menú"><i data-icon="menu"></i></button>
+          <div class="breadcrumb"><span>CRS Operations</span><i data-icon="chevron"></i><strong id="crumb-current">Vista general</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button notification" aria-label="Notificaciones"><i data-icon="bell"></i><b></b></button>
+            <button class="help-link"><i data-icon="help"></i><span>Ayuda</span></button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="page-heading">
+            <div><p class="eyebrow">MARTES, 8 DE DICIEMBRE</p><h1>Buenos días, <span id="dashboard-user-name">Donovan</span> <span>·</span></h1><p class="subheading">Aquí tienes un resumen de las operaciones de hoy.</p></div>
+            <button class="primary-button" data-open-modal="movement" data-action-roles="admin,inventory"><i data-icon="plus"></i>Registrar movimiento</button>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="metric-card blue"><div class="metric-top"><span class="metric-icon"><i data-icon="box"></i></span><span class="trend up"><i data-icon="trendup"></i> 8.2%</span></div><strong>1,284</strong><p>Unidades en inventario</p><div class="mini-bar"><span style="width:78%"></span></div></article>
+            <article class="metric-card amber"><div class="metric-top"><span class="metric-icon"><i data-icon="alert"></i></span><span class="count-tag">12 productos</span></div><strong>Existencias bajas</strong><p>Requieren reposición esta semana</p><button class="text-button" data-view-link="inventory">Ver productos <i data-icon="arrow"></i></button></article>
+            <article class="metric-card purple"><div class="metric-top"><span class="metric-icon"><i data-icon="cart"></i></span><span class="trend up"><i data-icon="trendup"></i> 14.5%</span></div><strong>₡2.8M</strong><p>Ventas del mes</p><div class="mini-chart"><svg viewBox="0 0 240 34" preserveAspectRatio="none"><path d="M0 31C18 26 25 29 40 20S70 27 85 15s28 9 43 4 23-15 39-7 32-14 47-7 15-9 26-14" /></svg></div></article>
+            <article class="metric-card green"><div class="metric-top"><span class="metric-icon"><i data-icon="clock"></i></span><span class="count-tag neutral">4 activos</span></div><strong>Pedidos pendientes</strong><p>2 listos para preparar</p><button class="text-button" data-view-link="orders">Gestionar pedidos <i data-icon="arrow"></i></button></article>
+          </div>
+
+          <div class="dashboard-columns">
+            <section class="panel activity-panel">
+              <div class="panel-heading"><div><h2>Actividad reciente</h2><p>Movimientos registrados hoy</p></div><button class="quiet-button">Ver historial <i data-icon="arrow"></i></button></div>
+              <div class="activity-list">
+                <div class="activity-row"><div class="activity-icon incoming"><i data-icon="arrowdown"></i></div><div class="activity-copy"><strong>Entrada de inventario</strong><span>Bisagras de acero inoxidable · 120 unidades</span></div><div class="activity-meta"><strong class="positive">+120</strong><time>Hace 18 min</time></div></div>
+                <div class="activity-row"><div class="activity-icon outgoing"><i data-icon="arrowup"></i></div><div class="activity-copy"><strong>Salida por venta #V-3821</strong><span>Cerradura digital Yale YDM4109</span></div><div class="activity-meta"><strong class="negative">−2</strong><time>Hace 42 min</time></div></div>
+                <div class="activity-row"><div class="activity-icon adjustment"><i data-icon="edit"></i></div><div class="activity-copy"><strong>Ajuste de inventario</strong><span>Manilla Verona satinada · Ana Soto</span></div><div class="activity-meta"><strong class="adjust">±5</strong><time>Hace 1 h</time></div></div>
+                <div class="activity-row"><div class="activity-icon incoming"><i data-icon="arrowdown"></i></div><div class="activity-copy"><strong>Devolución recibida</strong><span>Cierrapuertas Dorma TS 68 · 3 unidades</span></div><div class="activity-meta"><strong class="positive">+3</strong><time>Hace 2 h</time></div></div>
+              </div>
+              <button class="panel-footer">Cargar más actividad <i data-icon="chevrondown"></i></button>
+            </section>
+            <section class="panel alert-panel">
+              <div class="panel-heading"><div><h2>Atención requerida</h2><p>Alertas de inventario</p></div><button class="round-more"><i data-icon="more"></i></button></div>
+              <div class="alert-summary"><div class="donut"><span>12<small>alertas</small></span></div><div><strong>3 artículos críticos</strong><p>Reabastece antes de que se agoten.</p></div></div>
+              <div class="alert-items">
+                <div><span class="product-swatch brass"></span><p><strong>Cerradura multipunto</strong><small>SKU: CER-MP-001</small></p><b>2 <small>uds.</small></b></div>
+                <div><span class="product-swatch steel"></span><p><strong>Bisagra 4″ acero</strong><small>SKU: BIS-AC-004</small></p><b>4 <small>uds.</small></b></div>
+                <div><span class="product-swatch black"></span><p><strong>Manilla recta negra</strong><small>SKU: MAN-NE-022</small></p><b>5 <small>uds.</small></b></div>
+              </div>
+              <button class="outline-button" data-view-link="inventory">Revisar alertas <i data-icon="arrow"></i></button>
+            </section>
+          </div>
+
+          <section class="panel sales-panel">
+            <div class="panel-heading"><div><h2>Resumen de ventas</h2><p>Comportamiento durante los últimos 7 días</p></div><div class="segmented"><button>7 días</button><button class="selected">Este mes</button></div></div>
+            <div class="chart-wrap"><div class="y-axis"><span>₡600k</span><span>₡400k</span><span>₡200k</span><span>₡0</span></div><div class="bar-chart"><div class="chart-grid"></div><div class="bars"><div><i style="height:45%"></i><span>Lun</span></div><div><i style="height:64%"></i><span>Mar</span></div><div><i style="height:52%"></i><span>Mié</span></div><div><i style="height:84%"></i><span>Jue</span></div><div><i style="height:69%"></i><span>Vie</span></div><div><i style="height:92%"></i><span>Sáb</span></div><div><i style="height:58%"></i><span>Dom</span></div></div></div></div>
+          </section>
+        </section>
+
+        <section class="view" id="inventory">
+          <div class="page-heading"><div><p class="eyebrow">CONTROL DE EXISTENCIAS</p><h1>Inventario</h1><p class="subheading">Consulta y controla la disponibilidad de tus productos.</p></div><div class="heading-actions"><button class="outline-action"><i data-icon="download"></i>Exportar</button><button class="primary-button" data-open-modal="movement" data-action-roles="admin,inventory"><i data-icon="plus"></i>Nuevo movimiento</button></div></div>
+          <div class="inventory-stats"><div><i data-icon="box"></i><p><span>Productos activos</span><strong>248</strong></p></div><div><i data-icon="check"></i><p><span>En nivel óptimo</span><strong>211</strong></p></div><div class="warning"><i data-icon="alert"></i><p><span>Stock bajo</span><strong>12</strong></p></div><div class="danger"><i data-icon="alertoct"></i><p><span>Sin existencias</span><strong>3</strong></p></div></div>
+          <section class="table-panel"><div class="table-tools"><label class="search"><i data-icon="search"></i><input type="search" placeholder="Buscar por nombre, SKU o categoría" /></label><button class="filter-button"><i data-icon="filter"></i>Filtros <b>2</b></button><button class="columns-button"><i data-icon="sliders"></i><span>Columnas</span></button></div><div class="table-scroll"><table><thead><tr><th>PRODUCTO <i data-icon="sort"></i></th><th>SKU</th><th>CATEGORÍA</th><th>EXISTENCIAS <i data-icon="sort"></i></th><th>ESTADO</th><th>ÚLTIMA ACTUALIZACIÓN</th><th></th></tr></thead><tbody id="inventory-table"></tbody></table></div><div class="table-pagination"><span>Mostrando <b>1–6</b> de <b>248</b> productos</span><div><button disabled><i data-icon="chevronleft"></i></button><button class="current">1</button><button>2</button><button>3</button><button>…</button><button>42</button><button><i data-icon="chevronright"></i></button></div></div></section>
+        </section>
+
+        <section class="view" id="products">
+          <div class="page-heading"><div><p class="eyebrow">CATÁLOGO</p><h1>Productos</h1><p class="subheading">Administra fichas técnicas, precios y categorías.</p></div><button class="primary-button" data-action-roles="admin,inventory"><i data-icon="plus"></i>Agregar producto</button></div>
+          <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <section class="view" id="management">
+          <div class="page-heading"><div><p class="eyebrow">ADMINISTRACIÓN DEL NEGOCIO</p><h1>Centro de gestión</h1><p class="subheading">Organiza la información clave de clientes, proveedores, usuarios y categorías.</p></div><button class="primary-button" data-action-roles="admin"><i data-icon="plus"></i>Crear registro</button></div>
+
+          <div class="management-overview">
+            <article class="management-metric"><span class="management-metric-icon clients"><i data-icon="users-round"></i></span><div><span>Clientes activos</span><strong>438</strong></div><b class="metric-growth"><i data-icon="trendup"></i> 6.4%</b></article>
+            <article class="management-metric"><span class="management-metric-icon suppliers"><i data-icon="truck"></i></span><div><span>Proveedores</span><strong>32</strong></div><b class="metric-growth"><i data-icon="trendup"></i> 2 nuevos</b></article>
+            <article class="management-metric"><span class="management-metric-icon categories"><i data-icon="tags"></i></span><div><span>Categorías</span><strong>18</strong></div><b class="metric-neutral">248 productos</b></article>
+            <article class="management-metric"><span class="management-metric-icon team"><i data-icon="shield-check"></i></span><div><span>Usuarios activos</span><strong>12</strong></div><b class="metric-neutral">4 roles</b></article>
+          </div>
+
+          <div class="management-layout">
+            <section class="panel management-modules">
+              <div class="panel-heading"><div><h2>Áreas de gestión</h2><p>Accede a los catálogos principales del sistema.</p></div><button class="quiet-button">Personalizar <i data-icon="sliders"></i></button></div>
+              <div class="management-tiles">
+                <button class="management-tile clients" data-management-module="clients" data-roles="admin,seller"><span class="tile-icon"><i data-icon="users-round"></i></span><span class="tile-content"><strong>Clientes</strong><small>Historial, contactos y condiciones comerciales</small><em>438 registros</em></span><i class="tile-arrow" data-icon="arrow"></i></button>
+                <button class="management-tile suppliers" data-management-module="suppliers" data-roles="admin,purchasing"><span class="tile-icon"><i data-icon="truck"></i></span><span class="tile-content"><strong>Proveedores</strong><small>Datos de compra, contacto y desempeño</small><em>32 proveedores</em></span><i class="tile-arrow" data-icon="arrow"></i></button>
+                <button class="management-tile categories" data-management-module="categories" data-roles="admin,inventory"><span class="tile-icon"><i data-icon="tags"></i></span><span class="tile-content"><strong>Categorías</strong><small>Clasificación y estructura del catálogo</small><em>18 categorías</em></span><i class="tile-arrow" data-icon="arrow"></i></button>
+                <button class="management-tile team" data-view="roles" data-roles="admin"><span class="tile-icon"><i data-icon="user-cog"></i></span><span class="tile-content"><strong>Usuarios y roles</strong><small>Permisos, cuentas y acceso al sistema</small><em>12 usuarios activos</em></span><i class="tile-arrow" data-icon="arrow"></i></button>
+              </div>
+            </section>
+
+            <section class="panel management-tasks">
+              <div class="panel-heading"><div><h2>Acciones rápidas</h2><p>Lo más frecuente</p></div></div>
+              <div class="quick-task-list">
+                <button><span class="quick-task-icon blue"><i data-icon="user-plus"></i></span><span><strong>Registrar cliente</strong><small>Crea una nueva ficha comercial</small></span><i data-icon="arrow"></i></button>
+                <button><span class="quick-task-icon cyan"><i data-icon="package-plus"></i></span><span><strong>Agregar proveedor</strong><small>Vincula un nuevo proveedor</small></span><i data-icon="arrow"></i></button>
+                <button><span class="quick-task-icon purple"><i data-icon="tag"></i></span><span><strong>Nueva categoría</strong><small>Organiza tu catálogo</small></span><i data-icon="arrow"></i></button>
+                <button><span class="quick-task-icon green"><i data-icon="user-round-plus"></i></span><span><strong>Invitar usuario</strong><small>Define su rol y permisos</small></span><i data-icon="arrow"></i></button>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel management-activity">
+            <div class="panel-heading"><div><h2>Actividad de gestión</h2><p>Últimos registros y cambios realizados en los catálogos.</p></div><button class="quiet-button">Ver historial <i data-icon="arrow"></i></button></div>
+            <div class="management-list">
+              <div class="management-row"><span class="activity-icon incoming"><i data-icon="user-plus"></i></span><div><strong>Nuevo cliente registrado</strong><span>Inversiones Horizonte S.A. · Creado por Donovan Aguilar</span></div><span class="management-type client-label">CLIENTE</span><time>Hace 24 min</time></div>
+              <div class="management-row"><span class="activity-icon adjustment"><i data-icon="tag"></i></span><div><strong>Categoría actualizada</strong><span>Herrajes de seguridad · 14 productos reasignados</span></div><span class="management-type category-label">CATÁLOGO</span><time>Hace 1 h</time></div>
+              <div class="management-row"><span class="activity-icon incoming"><i data-icon="truck"></i></span><div><strong>Proveedor actualizado</strong><span>Distribuidora ProHogar · Condición de pago modificada</span></div><span class="management-type supplier-label">PROVEEDOR</span><time>Ayer, 3:40 p. m.</time></div>
+              <div class="management-row"><span class="activity-icon blue-activity"><i data-icon="user-cog"></i></span><div><strong>Rol de usuario actualizado</strong><span>Ana Soto · Permisos de ventas e inventario</span></div><span class="management-type user-label">USUARIOS</span><time>Ayer, 11:10 a. m.</time></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="management-detail">
+          <div class="page-heading"><div><p class="eyebrow" id="management-detail-eyebrow">GESTIÓN DE REGISTROS</p><h1 id="management-detail-title">Clientes</h1><p class="subheading" id="management-detail-description">Consulta, busca y actualiza la información comercial de tus clientes.</p></div><div class="heading-actions"><button class="outline-action" data-view-link="management"><i data-icon="arrowleft"></i>Volver a Gestión</button><button class="primary-button" id="management-detail-action"><i data-icon="plus"></i>Registrar cliente</button></div></div>
+          <div class="detail-stats" id="management-detail-stats"></div>
+          <section class="table-panel management-detail-table">
+            <div class="table-tools"><label class="search"><i data-icon="search"></i><input id="management-detail-search" type="search" placeholder="Buscar registro" /></label><button class="filter-button"><i data-icon="filter"></i>Filtros</button><button class="columns-button"><i data-icon="download"></i><span>Exportar</span></button></div>
+            <div class="table-scroll"><table><thead id="management-detail-head"></thead><tbody id="management-detail-body"></tbody></table></div>
+            <div class="table-pagination"><span id="management-detail-count">Mostrando registros</span><div><button disabled><i data-icon="chevronleft"></i></button><button class="current">1</button><button>2</button><button><i data-icon="chevronright"></i></button></div></div>
+          </section>
+        </section>
+
+        <section class="view" id="roles">
+          <div class="page-heading"><div><p class="eyebrow">ACCESO Y SEGURIDAD</p><h1>Vistas por rol</h1><p class="subheading">Previsualiza la interfaz disponible para cada perfil de trabajo.</p></div><button class="outline-action"><i data-icon="history"></i>Ver bitácora</button></div>
+          <div class="role-active-banner"><span class="role-active-icon" id="role-active-icon"><i data-icon="shield-check"></i></span><div><span>VISTA ACTIVA</span><strong id="role-active-name">Administrador</strong><p id="role-active-copy">Acceso completo para supervisar las operaciones y la configuración.</p></div><button class="role-restore" id="role-restore"><i data-icon="rotate"></i>Restaurar administrador</button></div>
+          <div class="role-cards" aria-label="Selector de roles">
+            <button class="role-card selected" data-role="admin"><span class="role-card-icon admin"><i data-icon="shield-check"></i></span><span><strong>Administrador</strong><small>Control total del sistema</small></span><i data-icon="check"></i></button>
+            <button class="role-card" data-role="inventory"><span class="role-card-icon inventory"><i data-icon="warehouse"></i></span><span><strong>Encargado de inventario</strong><small>Catálogo, bodega y trazabilidad</small></span><i data-icon="check"></i></button>
+            <button class="role-card" data-role="seller"><span class="role-card-icon seller"><i data-icon="badge-dollar-sign"></i></span><span><strong>Vendedor</strong><small>Clientes y operaciones comerciales</small></span><i data-icon="check"></i></button>
+            <button class="role-card" data-role="purchasing"><span class="role-card-icon purchasing"><i data-icon="shopping-cart"></i></span><span><strong>Encargado de compras</strong><small>Proveedores y abastecimiento</small></span><i data-icon="check"></i></button>
+          </div>
+          <div class="role-preview-layout">
+            <section class="panel role-permissions"><div class="panel-heading"><div><h2 id="role-permission-title">Permisos del administrador</h2><p id="role-permission-copy">Módulos y acciones habilitados en esta vista.</p></div><span class="role-access-pill" id="role-access-pill">ACCESO TOTAL</span></div><div class="role-permission-groups"><div><span class="permission-group-icon"><i data-icon="check"></i></span><div><h3>Módulos visibles</h3><ul id="role-visible-list"></ul></div></div><div><span class="permission-group-icon restricted"><i data-icon="lock-keyhole"></i></span><div><h3>Acciones restringidas</h3><ul id="role-restricted-list"></ul></div></div></div></section>
+            <section class="panel role-policy"><div class="panel-heading"><div><h2>Principio de mínimo privilegio</h2><p>Los permisos se asignan por la función de cada puesto.</p></div></div><div class="policy-graphic"><span class="policy-ring outer"></span><span class="policy-ring middle"></span><span class="policy-ring inner"></span><span class="policy-lock"><i data-icon="lock-keyhole"></i></span></div><p>Esta maqueta oculta accesos que no corresponden al perfil seleccionado.</p><small>La validación real debe implementarse también en el servidor.</small></section>
+          </div>
+          <section class="panel role-matrix"><div class="panel-heading"><div><h2>Matriz rápida de permisos</h2><p>Resumen de disponibilidad por tipo de operación.</p></div><button class="quiet-button">Configurar permisos <i data-icon="arrow"></i></button></div><div class="matrix-scroll"><table><thead><tr><th>OPERACIÓN</th><th>ADMINISTRADOR</th><th>INVENTARIO</th><th>VENDEDOR</th><th>COMPRAS</th></tr></thead><tbody><tr><td>Productos y categorías</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-view" data-icon="eye"></i>Consultar</td><td><i class="matrix-view" data-icon="eye"></i>Consultar</td></tr><tr><td>Movimientos de inventario</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-view" data-icon="eye"></i>Consultar</td><td><i class="matrix-view" data-icon="eye"></i>Consultar</td></tr><tr><td>Ventas, pedidos y cotizaciones</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-no" data-icon="minus"></i>—</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-no" data-icon="minus"></i>—</td></tr><tr><td>Usuarios, auditoría y precios</td><td><i class="matrix-check" data-icon="check"></i>Gestionar</td><td><i class="matrix-no" data-icon="minus"></i>—</td><td><i class="matrix-no" data-icon="minus"></i>—</td><td><i class="matrix-no" data-icon="minus"></i>—</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="orders">
+          <div class="page-heading"><div><p class="eyebrow">OPERACIÓN COMERCIAL</p><h1>Pedidos</h1><p class="subheading">Seguimiento de pedidos pendientes y en preparación.</p></div><button class="primary-button" data-action-roles="admin,seller"><i data-icon="plus"></i>Crear pedido</button></div>
+          <div class="order-board"><section><header><span class="status-dot blue-dot"></span><h3>Nuevos</h3><b>2</b></header><article class="order-card"><p>#PED-1045 <time>Hoy, 9:43</time></p><h4>Constructora Aluna</h4><span>12 artículos · ₡284,500</span><footer><span class="avatar tiny">JM</span><span>José M.</span><i data-icon="more"></i></footer></article><article class="order-card"><p>#PED-1044 <time>Ayer, 16:12</time></p><h4>Residencial Verdes</h4><span>4 artículos · ₡72,800</span><footer><span class="avatar tiny peach">AS</span><span>Ana S.</span><i data-icon="more"></i></footer></article></section><section><header><span class="status-dot purple-dot"></span><h3>En preparación</h3><b>1</b></header><article class="order-card"><p>#PED-1042 <time>Hoy, 8:20</time></p><h4>Puertas del Valle</h4><span>8 artículos · ₡198,000</span><div class="progress-line"><i style="width:70%"></i></div><footer><span class="avatar tiny lavender">CR</span><span>Carlos R.</span><i data-icon="more"></i></footer></article></section><section><header><span class="status-dot amber-dot"></span><h3>Listos para entrega</h3><b>1</b></header><article class="order-card"><p>#PED-1038 <time>Hoy, 10:00</time></p><h4>Arquitectura Norte</h4><span>6 artículos · ₡145,600</span><div class="ready-tag"><i data-icon="check"></i> Listo para despacho</div><footer><span class="avatar tiny blue-avatar">MR</span><span>María R.</span><i data-icon="more"></i></footer></article></section></div>
+        </section>
+
+        <section class="view" id="quotes">
+          <div class="page-heading"><div><p class="eyebrow">VENTAS</p><h1>Cotizaciones</h1><p class="subheading">Propuestas comerciales y seguimiento de oportunidades.</p></div><button class="primary-button" data-action-roles="admin,seller"><i data-icon="plus"></i>Nueva cotización</button></div>
+          <div class="quote-hero"><div><span class="quote-overline">COTIZACIÓN DESTACADA</span><h2>Puertas &amp; herrajes · Torre Central</h2><p>Propuesta #COT-2088 para Grupo Nova S.A.</p><div class="quote-actions"><button class="light-button">Ver propuesta <i data-icon="arrow"></i></button><span>Vence en 3 días</span></div></div><div class="quote-price"><span>VALOR ESTIMADO</span><strong>₡1,850,000</strong><small>18 artículos incluidos</small></div></div>
+          <div class="quote-list"><div class="quote-row header-row"><span>REFERENCIA</span><span>CLIENTE</span><span>MONTO</span><span>ESTADO</span><span>VIGENCIA</span><span></span></div><div class="quote-row"><strong>#COT-2088</strong><span>Grupo Nova S.A.</span><b>₡1,850,000</b><span class="badge sent">Enviada</span><span>Vence 07 dic.</span><button><i data-icon="more"></i></button></div><div class="quote-row"><strong>#COT-2087</strong><span>Constructora Aluna</span><b>₡682,400</b><span class="badge draft">Borrador</span><span>Vence 12 dic.</span><button><i data-icon="more"></i></button></div><div class="quote-row"><strong>#COT-2086</strong><span>Residencial Verdes</span><b>₡349,900</b><span class="badge approved">Aprobada</span><span>—</span><button><i data-icon="more"></i></button></div></div>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="page-heading"><div><p class="eyebrow">ANÁLISIS Y REPORTES</p><h1>Reportes</h1><p class="subheading">Visualiza el desempeño comercial y operativo de CRS.</p></div><div class="heading-actions"><button class="outline-action"><i data-icon="calendar"></i>01–30 dic., 2026</button><button class="primary-button"><i data-icon="download"></i>Exportar reporte</button></div></div>
+          <div class="report-summary">
+            <article><span class="report-icon sales"><i data-icon="cart"></i></span><p><span>Ventas del período</span><strong>₡2,840,600</strong><small class="positive"><i data-icon="trendup"></i> 14.5% vs. nov.</small></p></article>
+            <article><span class="report-icon profit"><i data-icon="circle-dollar-sign"></i></span><p><span>Margen bruto</span><strong>31.8%</strong><small class="positive"><i data-icon="trendup"></i> 3.2% vs. nov.</small></p></article>
+            <article><span class="report-icon purchases"><i data-icon="truck"></i></span><p><span>Compras realizadas</span><strong>₡1,120,400</strong><small>18 órdenes procesadas</small></p></article>
+            <article><span class="report-icon movements"><i data-icon="arrowupdown"></i></span><p><span>Movimientos de inventario</span><strong>186</strong><small>72 entradas · 114 salidas</small></p></article>
+          </div>
+
+          <div class="reports-layout">
+            <section class="panel report-sales-panel">
+              <div class="panel-heading"><div><h2>Ventas y facturación</h2><p>Comportamiento durante diciembre de 2026</p></div><div class="report-legend"><span><i></i>Ventas</span><span><i></i>Meta</span></div></div>
+              <div class="report-chart"><div class="report-yaxis"><span>₡1.0M</span><span>₡750k</span><span>₡500k</span><span>₡250k</span><span>₡0</span></div><div class="report-chart-body"><div class="report-grid-lines"></div><svg viewBox="0 0 620 208" preserveAspectRatio="none" aria-label="Gráfico de ventas"><defs><linearGradient id="sales-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4baef9" stop-opacity=".38"/><stop offset="1" stop-color="#4baef9" stop-opacity=".02"/></linearGradient></defs><path class="target-line" d="M0 65 L620 65"/><path class="sales-area" d="M0 168 L0 143 L65 126 L128 139 L194 92 L258 111 L324 76 L388 101 L453 39 L518 69 L572 27 L620 45 L620 208 L0 208Z"/><path class="sales-line" d="M0 143 L65 126 L128 139 L194 92 L258 111 L324 76 L388 101 L453 39 L518 69 L572 27 L620 45"/><circle cx="572" cy="27" r="5"/></svg><div class="report-xaxis"><span>01 dic.</span><span>05 dic.</span><span>10 dic.</span><span>15 dic.</span><span>20 dic.</span><span>25 dic.</span><span>30 dic.</span></div></div></div>
+            </section>
+            <section class="panel report-products-panel"><div class="panel-heading"><div><h2>Productos más vendidos</h2><p>Por unidades despachadas</p></div><button class="round-more"><i data-icon="more"></i></button></div><div class="top-product"><div class="top-product-donut"><span>248<small>uds.</small></span></div><div><strong>Cerradura Nova</strong><p>18.6% de las ventas totales</p></div></div><div class="product-ranking"><div><span>1</span><p><strong>Cerradura Nova multipunto</strong><small>248 unidades</small></p><b>₡480k</b></div><div><span>2</span><p><strong>Manilla Verona negra</strong><small>192 unidades</small></p><b>₡354k</b></div><div><span>3</span><p><strong>Bisagra acero 4″</strong><small>168 unidades</small></p><b>₡252k</b></div></div></section>
+          </div>
+          <section class="panel report-catalog"><div class="panel-heading"><div><h2>Explorar reportes</h2><p>Accede a resúmenes por área operativa.</p></div></div><div class="report-links"><button><i data-icon="box"></i><span><strong>Inventario</strong><small>Existencias, alertas y rotación</small></span><i data-icon="arrow"></i></button><button><i data-icon="shopping-bag"></i><span><strong>Ventas</strong><small>Facturación, clientes y pagos</small></span><i data-icon="arrow"></i></button><button><i data-icon="truck"></i><span><strong>Compras</strong><small>Proveedores, costos y órdenes</small></span><i data-icon="arrow"></i></button><button><i data-icon="arrowupdown"></i><span><strong>Movimientos</strong><small>Entradas, salidas y ajustes</small></span><i data-icon="arrow"></i></button></div></section>
+        </section>
+
+        <section class="view" id="qr">
+          <div class="page-heading"><div><p class="eyebrow">TRAZABILIDAD QR FUSION</p><h1>Escanear código QR</h1><p class="subheading">Consulta información del producto y registra eventos de forma inmediata.</p></div><button class="outline-action"><i data-icon="history"></i>Historial de escaneos</button></div>
+          <div class="qr-layout" id="qr-workspace">
+            <section class="panel qr-scanner-panel"><div class="panel-heading"><div><h2>Escáner</h2><p>Ubica el código QR dentro del recuadro.</p></div><span class="scanner-status"><i></i>Cámara lista</span></div><div class="qr-camera"><div class="qr-camera-shine"></div><div class="qr-pattern" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="scanner-frame"><span></span><span></span><span></span><span></span><i class="scanner-line"></i></div><div class="camera-caption"><i data-icon="camera"></i> Cámara principal · Conectada</div></div><button class="scan-button" id="simulate-qr"><i data-icon="scan"></i>Simular lectura QR</button><div class="qr-manual"><span>¿No puedes escanear?</span><div><input id="manual-qr" type="text" placeholder="Ingresa el código manualmente" /><button id="manual-qr-button">Consultar</button></div></div></section>
+            <aside class="panel qr-result-panel" id="qr-result"><div class="panel-heading"><div><h2>Resultado de lectura</h2><p id="qr-result-status">Esperando un código QR…</p></div><span class="qr-result-dot"></span></div><div class="qr-empty" id="qr-empty"><span><i data-icon="scan"></i></span><strong>Listo para escanear</strong><p>La información del producto aparecerá aquí al leer un código.</p></div><div class="qr-product-result" id="qr-product-result"><div class="qr-product-head"><span class="qr-product-thumb"></span><div><strong>Cerradura Nova multipunto</strong><small>SKU: CER-MP-001</small></div><span class="badge optimal">En stock</span></div><div class="qr-result-data"><p><span>Existencias actuales</span><strong>24 unidades</strong></p><p><span>Ubicación</span><strong>Bodega A · Estante 04</strong></p><p><span>Último movimiento</span><strong>Entrada · Hoy, 8:30 a. m.</strong></p></div><div class="qr-result-actions"><button class="outline-button">Ver ficha</button><button class="primary-button">Registrar evento</button></div></div></aside>
+          </div>
+          <section class="panel qr-recent"><div class="panel-heading"><div><h2>Escaneos recientes</h2><p>Últimas consultas realizadas por el equipo.</p></div><button class="quiet-button">Ver todo <i data-icon="arrow"></i></button></div><div class="qr-recent-list"><div><span class="qr-log-icon"><i data-icon="scan"></i></span><p><strong>Manilla Verona negra</strong><small>Consultado por Ana Soto · Hace 8 min</small></p><span class="badge optimal">Validado</span></div><div><span class="qr-log-icon"><i data-icon="scan"></i></span><p><strong>Cierrapuertas hidráulico TS68</strong><small>Consultado por José Mora · Hace 32 min</small></p><span class="badge optimal">Validado</span></div><div><span class="qr-log-icon warning"><i data-icon="triangle-alert"></i></span><p><strong>Código QR no registrado</strong><small>Intento de lectura · Hace 1 h</small></p><span class="badge low">Revisar</span></div></div></section>
+        </section>
+
+        <section class="view" id="designer">
+          <div class="page-heading"><div><p class="eyebrow">HERRAMIENTA VISUAL</p><h1>Cotizador visual</h1><p class="subheading">Diseña una puerta y configura sus herrajes.</p></div><div class="heading-actions"><button class="outline-action"><i data-icon="save"></i>Guardar borrador</button><button class="primary-button">Generar cotización <i data-icon="arrow"></i></button></div></div>
+          <div class="designer-layout"><aside class="config-panel"><div class="config-header"><h3>Configuración</h3><button><i data-icon="rotate"></i> Reiniciar</button></div><div class="config-section"><label>Tipo de puerta</label><div class="option-cards"><button class="option-card chosen"><span class="door-icon solid-door"></span><strong>Abatible</strong></button><button class="option-card"><span class="door-icon double-door"></span><strong>Doble</strong></button><button class="option-card"><span class="door-icon glass-door"></span><strong>Vidrio</strong></button></div></div><div class="config-section"><label>Acabado</label><div class="finish-options"><button class="selected"><i class="finish walnut"></i>Nogal</button><button><i class="finish white"></i>Blanco</button><button><i class="finish charcoal"></i>Gris</button></div></div><div class="config-section"><label>Herrajes incluidos</label><div class="check-option"><span class="toggle on"></span><span>Manilla Verona</span><small>₡18,400</small></div><div class="check-option"><span class="toggle on"></span><span>Cerradura digital</span><small>₡92,800</small></div><div class="check-option"><span class="toggle"></span><span>Cierrapuertas</span><small>₡36,200</small></div></div><button class="config-more">Ver configuración avanzada <i data-icon="chevrondown"></i></button></aside><section class="door-stage"><div class="stage-toolbar"><button class="selected"><i data-icon="cube"></i> Vista 3D</button><button><i data-icon="image"></i> Frontal</button><span></span><button aria-label="Acercar"><i data-icon="plus"></i></button><button aria-label="Alejar"><i data-icon="minus"></i></button></div><div class="door-display"><div class="door-shadow"></div><div class="door-model"><div class="door-frame"><div class="door-leaf"><div class="top-panel"></div><div class="bottom-panel"></div><i class="door-handle"></i><i class="door-lock"></i></div></div></div><button class="callout handle-callout">Manilla Verona<i></i></button><button class="callout lock-callout">Cerradura digital<i></i></button></div><div class="stage-note"><i data-icon="info"></i> Arrastra para rotar el modelo</div></section><aside class="summary-panel"><p class="summary-label">RESUMEN DE CONFIGURACIÓN</p><h3>Puerta abatible</h3><span class="summary-finish">Acabado nogal · 90 × 210 cm</span><div class="summary-items"><p><span>Puerta base</span><b>₡175,000</b></p><p><span>Manilla Verona</span><b>₡18,400</b></p><p><span>Cerradura digital</span><b>₡92,800</b></p></div><div class="summary-total"><span>Total estimado</span><strong>₡286,200</strong><small>IVA no incluido</small></div><button class="full-button">Añadir a cotización <i data-icon="arrow"></i></button></aside></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop account-modal-backdrop" id="account-modal" aria-hidden="true"><section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title"><button class="modal-close account-modal-close" aria-label="Cerrar selector"><i data-icon="close"></i></button><span class="modal-kicker" id="account-modal-kicker">CRS OPERATIONS</span><h2 id="account-modal-title">Cambiar usuario</h2><p id="account-modal-copy">Selecciona un perfil de demostración para continuar.</p><div class="account-user-list" id="account-user-list"></div><small class="account-modal-note"><i data-icon="info"></i>Selector visual de muestra. No se conecta a cuentas reales.</small></section></div>
+
+    <div class="modal-backdrop" id="movement-modal" aria-hidden="true"><div class="movement-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Cerrar"><i data-icon="close"></i></button><span class="modal-kicker">INVENTARIO</span><h2 id="modal-title">Registrar movimiento</h2><p>Selecciona el tipo de operación que deseas realizar.</p><div class="movement-types"><button><i class="movement-symbol incoming"><span>↓</span></i><strong>Entrada</strong><small>Recibe mercancía o devoluciones</small></button><button><i class="movement-symbol outgoing"><span>↑</span></i><strong>Salida</strong><small>Registra una venta o baja</small></button><button><i class="movement-symbol adjust-symbol"><span>±</span></i><strong>Ajuste</strong><small>Corrige las existencias</small></button></div></div></div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
