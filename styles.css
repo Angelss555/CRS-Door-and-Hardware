@@ -203,7 +203,8 @@ body.session-closed .app-shell { visibility: hidden; }body.session-closed .accou
 @media (max-width: 1180px) { .role-cards { grid-template-columns: repeat(2,1fr) } }
 @media (max-width: 850px) { .role-preview-layout { grid-template-columns: 1fr }.role-policy { display: none } }
 @media (max-width: 560px) { .role-active-banner { align-items: flex-start; padding: 14px }.role-active-banner:after { display: none }.role-restore { position: absolute; right: 12px; bottom: 11px }.role-active-banner > div { padding-bottom: 23px }.role-cards { grid-template-columns: 1fr; gap: 8px }.role-permission-groups { grid-template-columns: 1fr }.role-permission-groups > div + div { border-left: 0; border-top: 1px solid var(--line) }.role-permission-groups > div { padding: 13px 15px }.role-access-pill { display: none } }
-/* ---------- Fondo sin burbujas + materiales más brillantes ---------- */
+
+/* ---------- Fondo ---------- */
 :root {
   --font: "Frutiger", "Frutiger Linotype", "Segoe UI", "Trebuchet MS", Arial, sans-serif;
   --edge: rgba(120, 190, 245, .45);
